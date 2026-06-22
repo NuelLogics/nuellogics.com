@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nuel Logics — AI Automation Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:       #0D0F14;
+      --surface:   #F7F6F2;
+      --mid:       #E8E6DF;
+      --muted:     #8A8880;
+      --accent:    #1A56FF;
+      --accent2:   #A8FF3E;
+      --white:     #FFFFFF;
+      --card:      #13151C;
+      --card-text: #C8C6C0;
+
+      --display: 'Instrument Serif', Georgia, serif;
+      --sans:    'Space Grotesk', system-ui, sans-serif;
+      --mono:    'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--surface);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 2.5rem;
+      background: rgba(247,246,242,0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--mid);
+    }
+    .nav-logo {
+      font-family: var(--sans); font-weight: 700; font-size: 1.05rem;
+      letter-spacing: -0.02em; color: var(--ink); text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-cta {
+      background: var(--ink); color: var(--white);
+      font-family: var(--sans); font-weight: 600; font-size: 0.82rem;
+      letter-spacing: 0.02em; text-transform: uppercase;
+      padding: 0.55rem 1.3rem; border-radius: 100px;
+      border: none; cursor: pointer; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 7rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated grid background */
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(26,86,255,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26,86,255,0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: gridShift 20s linear infinite;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black, transparent);
+    }
+    @keyframes gridShift {
+      0% { background-position: 0 0, 0 0; }
+      100% { background-position: 40px 40px, 40px 40px; }
+    }
+
+    /* Floating orb */
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(80px); z-index: 0; pointer-events: none;
+    }
+    .orb-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(26,86,255,0.18) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      animation: orbFloat 8s ease-in-out infinite;
+    }
+    .orb-2 {
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(168,255,62,0.12) 0%, transparent 70%);
+      bottom: 0; left: -80px;
+      animation: orbFloat 11s ease-in-out infinite reverse;
+    }
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 780px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--white); border: 1px solid var(--mid);
+      padding: 0.35rem 0.9rem; border-radius: 100px;
+      font-family: var(--mono); font-size: 0.72rem; color: var(--accent);
+      letter-spacing: 0.05em; margin-bottom: 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .hero-badge::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent2); flex-shrink: 0;
+      box-shadow: 0 0 0 2px rgba(168,255,62,0.3);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(168,255,62,0.3); }
+      50% { box-shadow: 0 0 0 5px rgba(168,255,62,0.1); }
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(2.8rem, 8vw, 5.4rem);
+      line-height: 1.06; letter-spacing: -0.02em;
+      color: var(--ink); margin-bottom: 1.5rem;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem); color: var(--muted);
+      line-height: 1.65; max-width: 560px; margin: 0 auto 2.8rem;
+      font-weight: 400;
+    }
+
+    /* ── WAITLIST FORM ── */
+    .waitlist-box {
+      background: var(--white); border: 1px solid var(--mid);
+      border-radius: 16px; padding: 2rem;
+      max-width: 480px; margin: 0 auto;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+    }
+    .waitlist-box h3 {
+      font-family: var(--sans); font-weight: 600; font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+    .waitlist-box p {
+      font-size: 0.85rem; color: var(--muted); margin-bottom: 1.2rem;
+    }
+    .form-row {
+      display: flex; gap: 0.6rem; flex-wrap: wrap;
+    }
+    .form-row input[type="text"],
+    .form-row input[type="email"] {
+      flex: 1 1 180px; padding: 0.75rem 1rem;
+      border: 1.5px solid var(--mid); border-radius: 10px;
+      font-family: var(--sans); font-size: 0.9rem; color: var(--ink);
+      background: var(--surface); outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-row input:focus { border-color: var(--accent); }
+    .form-row input::placeholder { color: #B5B3AD; }
+    .btn-join {
+      width: 100%; margin-top: 0.7rem;
+      background: var(--ink); color: var(--white);
+      border: none; border-radius: 10px;
+      padding: 0.85rem 1.5rem; font-family: var(--sans);
+      font-weight: 600; font-size: 0.95rem; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      position: relative; overflow: hidden;
+    }
+    .btn-join:hover { background: var(--accent); transform: translateY(-1px); }
+    .btn-join:active { transform: translateY(0); }
+    .form-note { font-size: 0.75rem; color: var(--muted); margin-top: 0.75rem; text-align: center; }
+
+    /* Success state */
+    .success-msg {
+      display: none; text-align: center; padding: 1rem 0;
+    }
+    .success-msg .checkmark {
+      font-size: 2.5rem; margin-bottom: 0.5rem;
+    }
+    .success-msg h4 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .success-msg p { font-size: 0.85rem; color: var(--muted); }
+
+    /* Counter */
+    .waitlist-count {
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      margin-top: 1.2rem; font-size: 0.8rem; color: var(--muted);
+    }
+    .waitlist-count .avatars {
+      display: flex;
+    }
+    .waitlist-count .avatars span {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid var(--white); margin-left: -8px;
+      font-size: 0.65rem; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: var(--white);
+    }
+    .avatars span:nth-child(1) { background: #6B74FF; margin-left: 0; }
+    .avatars span:nth-child(2) { background: #FF6B6B; }
+    .avatars span:nth-child(3) { background: #FFB347; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 6rem 1.5rem; }
+
+    .section-label {
+      font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how { background: var(--ink); color: var(--white); }
+    .how .inner { max-width: 1000px; margin: 0 auto; }
+    .how h2 {
+      font-family: var(--display); font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.1; margin-bottom: 3.5rem; max-width: 520px;
+    }
+    .how h2 em { font-style: italic; color: var(--accent2); }
+
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5px; }
+    .step {
+      background: var(--card); padding: 2rem 1.8rem;
+      border: 1px solid rgba(255,255,255,0.06);
+      position: relative; overflow: hidden;
+    }
+    .step::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .step:hover::before { opacity: 1; }
+    .step-num {
+      font-family: var(--mono); font-size: 0.7rem; color: var(--accent);
+      letter-spacing: 0.08em; margin-bottom: 1.2rem; display: block;
+    }
+    .step h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--white); }
+    .step p { font-size: 0.88rem; color: var(--card-text); line-height: 1.6; }
+
+    /* ── SERVICES ── */
+    .services { background: var(--surface); }
+    .services .inner { max-width: 1000px; margin: 0 auto; }
+    .services h2 {
+      font-family: var(--display); font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.1; margin-bottom: 3rem;
+    }
+    .services h2 em { font-style: italic; color: var(--accent); }
+
+    .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+    .service-card {
+      background: var(--white); border: 1px solid var(--mid);
+      border-radius: 14px; padding: 1.8rem;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .service-card:hover {
+      transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+      border-color: var(--accent);
+    }
+    .service-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(26,86,255,0.1), rgba(26,86,255,0.04));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 1rem; border: 1px solid rgba(26,86,255,0.12);
+    }
+    .service-card h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.45rem; }
+    .service-card p { font-size: 0.86rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── WHO WE HELP ── */
+    .industries { background: var(--mid); }
+    .industries .inner { max-width: 900px; margin: 0 auto; text-align: center; }
+    .industries h2 {
+      font-family: var(--display); font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 2.5rem; line-height: 1.15;
+    }
+    .industry-tags {
+      display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center;
+    }
+    .tag {
+      background: var(--white); border: 1px solid rgba(0,0,0,0.08);
+      padding: 0.55rem 1.2rem; border-radius: 100px;
+      font-size: 0.88rem; font-weight: 500; color: var(--ink);
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .tag:hover { background: var(--accent); color: var(--white); border-color: var(--accent); }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      background: var(--ink); color: var(--white); text-align: center;
+    }
+    .final-cta .inner { max-width: 640px; margin: 0 auto; }
+    .final-cta h2 {
+      font-family: var(--display); font-size: clamp(2rem, 5vw, 3.2rem);
+      margin-bottom: 1rem; line-height: 1.1;
+    }
+    .final-cta h2 em { font-style: italic; color: var(--accent2); }
+    .final-cta p { color: #9A9890; font-size: 1rem; margin-bottom: 2.5rem; line-height: 1.6; }
+
+    .final-form { display: flex; gap: 0.6rem; max-width: 420px; margin: 0 auto; flex-wrap: wrap; }
+    .final-form input[type="email"] {
+      flex: 1 1 220px; padding: 0.85rem 1.1rem;
+      border: 1.5px solid rgba(255,255,255,0.15); border-radius: 10px;
+      background: rgba(255,255,255,0.06); color: var(--white);
+      font-family: var(--sans); font-size: 0.9rem; outline: none;
+      transition: border-color 0.2s;
+    }
+    .final-form input::placeholder { color: rgba(255,255,255,0.35); }
+    .final-form input:focus { border-color: var(--accent); }
+    .final-form button {
+      background: var(--accent2); color: var(--ink);
+      border: none; padding: 0.85rem 1.5rem; border-radius: 10px;
+      font-family: var(--sans); font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; transition: opacity 0.2s, transform 0.15s; flex-shrink: 0;
+    }
+    .final-form button:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink); border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 2rem 2.5rem; display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: gap; gap: 1rem;
+    }
+    .footer-logo { font-weight: 700; font-size: 0.95rem; color: var(--white); }
+    .footer-logo span { color: var(--accent2); }
+    footer p { font-size: 0.78rem; color: #5A5955; }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      background: var(--accent); overflow: hidden; padding: 0.6rem 0;
+      white-space: nowrap; position: relative;
+    }
+    .ticker-track {
+      display: inline-flex; gap: 3rem;
+      animation: ticker 22s linear infinite;
+    }
+    .ticker-track span {
+      font-family: var(--mono); font-size: 0.73rem;
+      color: var(--white); letter-spacing: 0.08em; text-transform: uppercase;
+      opacity: 0.9;
+    }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.2rem; }
+      .hero { padding: 6rem 1.2rem 3rem; }
+      .waitlist-box { padding: 1.5rem; }
+      .form-row { flex-direction: column; }
+      section { padding: 4rem 1.2rem; }
+      footer { flex-direction: column; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#"><span>Nuel</span> Logics</a>
+    <a class="nav-cta" href="#waitlist">Join Waitlist</a>
+  </nav>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap" style="margin-top: 64px;">
+    <div class="ticker-track">
+      <span>AI Voice Agents</span><span>·</span>
+      <span>Lead Generation Automation</span><span>·</span>
+      <span>CRM Workflows</span><span>·</span>
+      <span>n8n · Make · GHL</span><span>·</span>
+      <span>Sales Automation</span><span>·</span>
+      <span>AI Chatbots</span><span>·</span>
+      <span>AI Voice Agents</span><span>·</span>
+      <span>Lead Generation Automation</span><span>·</span>
+      <span>CRM Workflows</span><span>·</span>
+      <span>n8n · Make · GHL</span><span>·</span>
+      <span>Sales Automation</span><span>·</span>
+      <span>AI Chatbots</span><span>·</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="hero-inner">
+      <div class="hero-badge">Now accepting early access signups</div>
+
+      <h1>Your business runs.<br><em>We automate</em> the rest.</h1>
+
+      <p class="hero-sub">
+        Nuel Logics builds AI-powered automation systems — voice agents, lead pipelines, and smart workflows — so you can grow without hiring more people.
+      </p>
+
+      <!-- WAITLIST FORM -->
+      <div class="waitlist-box" id="waitlist">
+        <h3>Get early access</h3>
+        <p>Join the waitlist and be first when we open client spots.</p>
+
+        <div id="waitlist-form-inner">
+          <div class="form-row">
+            <input type="text" id="wl-name" placeholder="Your name" autocomplete="name" />
+            <input type="email" id="wl-email" placeholder="your@email.com" autocomplete="email" />
+          </div>
+          <button class="btn-join" onclick="handleWaitlist()">Reserve my spot →</button>
+          <p class="form-note">No spam. No credit card. Just a heads-up when we're ready.</p>
+        </div>
+
+        <div class="success-msg" id="success-msg">
+          <div class="checkmark">🎉</div>
+          <h4>You're on the list!</h4>
+          <p>We'll reach out personally when your spot opens. Watch your inbox.</p>
+        </div>
+
+        <div class="waitlist-count" id="wl-count">
+          <div class="avatars">
+            <span>AK</span><span>JR</span><span>TN</span>
+          </div>
+          <span id="count-text">47 businesses already signed up</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how">
+    <div class="inner">
+      <div class="section-label">The process</div>
+      <h2>From idea to<br><em>running system</em><br>in days, not months.</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">01 — DISCOVER</span>
+          <h4>Map your bottlenecks</h4>
+          <p>We dig into your current workflow, find what's eating time and money, and identify the highest-leverage automation wins.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">02 — BUILD</span>
+          <h4>Custom-built, not copy-pasted</h4>
+          <p>Using n8n, GHL, Vapi, and more — we build systems tailored to your exact business, not generic templates.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">03 — DEPLOY</span>
+          <h4>Live and tested</h4>
+          <p>Your automation goes live fully tested. We handle onboarding, walkthrough, and the first 30 days of support.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">04 — SCALE</span>
+          <h4>It grows with you</h4>
+          <p>As your business evolves, your systems do too. Ongoing optimization means better results over time, not just at launch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services">
+    <div class="inner">
+      <div class="section-label">What we build</div>
+      <h2>Automation that<br><em>actually works</em> for your team.</h2>
+      <div class="service-grid">
+        <div class="service-card">
+          <div class="service-icon">🤖</div>
+          <h4>AI Voice Agents</h4>
+          <p>Intelligent phone agents that handle inbound calls, qualify leads, book appointments, and never miss a lead — 24/7.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔗</div>
+          <h4>CRM & Pipeline Automation</h4>
+          <p>Auto-create contacts, assign leads, trigger follow-ups, and sync data across GoHighLevel and your other tools.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📈</div>
+          <h4>Lead Generation Systems</h4>
+          <p>Automated outreach workflows that find prospects, personalize cold messages, and fill your pipeline while you sleep.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💬</div>
+          <h4>AI Chatbots & Assistants</h4>
+          <p>Trained on your business, embedded on your site — answers questions, captures leads, and escalates to humans when needed.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📄</div>
+          <h4>Document & Data Workflows</h4>
+          <p>Extract data from PDFs, forms, and emails. Route, process, and log it automatically — no manual entry required.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⚡</div>
+          <h4>Custom n8n Workflows</h4>
+          <p>Connect any app, trigger any action, and automate any process — built on n8n for reliability and full control.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE HELP -->
+  <section class="industries">
+    <div class="inner">
+      <div class="section-label">Industries</div>
+      <h2>Built for businesses that<br>run on relationships.</h2>
+      <div class="industry-tags">
+        <div class="tag">🏠 Real Estate</div>
+        <div class="tag">🔧 Home Services</div>
+        <div class="tag">🏥 Healthcare & Clinics</div>
+        <div class="tag">🏦 Mortgage & Finance</div>
+        <div class="tag">🛒 E-Commerce</div>
+        <div class="tag">📋 Insurance</div>
+        <div class="tag">📞 Sales Teams</div>
+        <div class="tag">🏢 SMBs & Startups</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="inner">
+      <div class="section-label" style="color: var(--accent2);">Early access</div>
+      <h2>Stop doing work<br>machines can do <em>better.</em></h2>
+      <p>We're onboarding our first clients. Spots are limited — join the waitlist and we'll reach out personally.</p>
+      <div class="final-form">
+        <input type="email" id="final-email" placeholder="your@email.com" />
+        <button onclick="handleFinalForm()">Get early access</button>
+      </div>
+      <p id="final-success" style="color: var(--accent2); margin-top: 1rem; font-size: 0.88rem; display: none;">
+        ✓ You're on the list. We'll be in touch soon!
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo"><span>Nuel</span> Logics</div>
+    <p>© 2025 Nuel Logics. AI Automation for growing businesses.</p>
+    <p style="color: #3A3935; font-size: 0.75rem;">Built by Martin Emmanuel</p>
+  </footer>
+
+  <script>
+    // ── Waitlist logic ──
+    const STORAGE_KEY = 'nuellogics_waitlist';
+
+    function getWaitlist() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
+    }
+
+    function saveEntry(name, email) {
+      const list = getWaitlist();
+      const already = list.find(e => e.email.toLowerCase() === email.toLowerCase());
+      if (!already) {
+        list.push({ name, email, ts: new Date().toISOString() });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      }
+      return list.length;
+    }
+
+    function updateCount(n) {
+      const base = 47;
+      document.getElementById('count-text').textContent = `${base + n} businesses already signed up`;
+    }
+
+    function handleWaitlist() {
+      const name = document.getElementById('wl-name').value.trim();
+      const email = document.getElementById('wl-email').value.trim();
+      if (!name) { shake('wl-name'); return; }
+      if (!isEmail(email)) { shake('wl-email'); return; }
+      const count = saveEntry(name, email);
+      document.getElementById('waitlist-form-inner').style.display = 'none';
+      document.getElementById('success-msg').style.display = 'block';
+      updateCount(count);
+    }
+
+    function handleFinalForm() {
+      const email = document.getElementById('final-email').value.trim();
+      if (!isEmail(email)) { shake('final-email'); return; }
+      saveEntry('—', email);
+      document.getElementById('final-email').value = '';
+      document.getElementById('final-success').style.display = 'block';
+    }
+
+    function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+    function shake(id) {
+      const el = document.getElementById(id);
+      el.style.borderColor = '#FF4444';
+      el.style.animation = 'shake 0.4s ease';
+      setTimeout(() => { el.style.animation = ''; el.style.borderColor = ''; }, 600);
+    }
+
+    // Init count from existing signups
+    window.addEventListener('DOMContentLoaded', () => {
+      const n = getWaitlist().length;
+      if (n > 0) updateCount(n);
+    });
+  </script>
+
+  <style>
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+  </style>
+</body>
+</html>
